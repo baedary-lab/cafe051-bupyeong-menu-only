@@ -285,7 +285,10 @@ a { color: inherit; }
   width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line);
   background: var(--card); color: var(--ink-2); font-size: 12.5px; font-weight: 900;
   display: grid; place-items: center; line-height: 1;
+  padding: 0; cursor: pointer;
 }
+.item-info .ico-search { display: block; width: 15px; height: 15px; }
+.item-info:hover { border-color: var(--ink-2); color: var(--ink); }
 .item-info.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .item-desc {
   flex: 1 1 calc(100% - 78px); margin: 8px 0 0 78px; padding: 10px 12px;

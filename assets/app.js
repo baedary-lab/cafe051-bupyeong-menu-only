@@ -27,6 +27,13 @@
   var CAT_EMOJI = { new: "✨", coffee: "☕", latte: "🥛", tea: "🍵", ade: "🍋", juice: "🧃",
     frappe: "🥤", smoothie: "🍓", coldbrew: "🧊", mint: "🌿", dessert: "🍪", bottle: "🍶" };
 
+  /* 메뉴 설명 버튼 — 물음표 대신 돋보기(설명을 ‘찾아본다’는 뜻). 이모지 대신 SVG 라
+     기기·브라우저마다 모양이 달라지지 않고, .on 상태에서도 색이 그대로 따라간다. */
+  var ICON_SEARCH = '<svg class="ico-search" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<circle cx="10.5" cy="10.5" r="6.4" fill="none" stroke="currentColor" stroke-width="2.2"/>' +
+    '<path d="M15.3 15.3 20.4 20.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' +
+    '</svg>';
+
   var SHOT_PRICE = { less: 0, one: 600, two: 600, decaf1: 1000, decaf2: 2000 };
   var SYRUP_PRICE = { sugar: 0, hazelnut: 600, vanilla: 600, cinnamon: 600 };
   var EXTRA_PRICE = { milk: 300, whip: 500, dalgona: 1000, coco: 500, pearl: 1000 };
@@ -387,7 +394,7 @@
       '<span class="item-side">' +
       '<span class="item-price">' + money(it.price) + '</span>' +
       (desc ? '<button class="item-info" type="button" data-info="' + it.id + '" aria-expanded="false"' +
-        ' aria-controls="desc-' + it.id + '" aria-label="' + esc(t("item.info")) + '" title="' + esc(t("item.info")) + '">?</button>' : "") +
+        ' aria-controls="desc-' + it.id + '" aria-label="' + esc(t("item.info")) + '" title="' + esc(t("item.info")) + '">' + ICON_SEARCH + '</button>' : "") +
       '</span>' +
       (desc ? '<span class="item-desc" id="desc-' + it.id + '" hidden>' + esc(desc) + '</span>' : "") +
       '</div>';
@@ -562,7 +569,7 @@
       var el = e.target.closest ? e.target.closest("[data-info],[data-lang],[data-jump],[data-item],[data-close],.cat-chip") : null;
       if (!el) return;
 
-      // ? 버튼: 메뉴 설명만 펼친다.
+      // 돋보기 버튼: 메뉴 설명만 펼친다.
       if (el.getAttribute("data-info")) {
         e.preventDefault();
         e.stopPropagation();
