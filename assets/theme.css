@@ -545,6 +545,8 @@ a { color: inherit; }
   }
   .item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
   .item:active { background: var(--paper-2); }
+  /* 카드가 좁아도 메뉴 이름이 단어 중간에서 끊기지 않게 */
+  .item-name { word-break: keep-all; overflow-wrap: anywhere; }
   .panel { padding: 22px; }
   .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 26px; }
   /* 행 수가 홀수면 마지막 한 줄은 두 칸을 다 쓴다 (오른쪽 빈칸 방지) */
