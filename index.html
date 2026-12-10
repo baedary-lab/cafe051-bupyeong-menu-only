@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>카페051 부평점 · 다국어 메뉴판 | Cafe051 Bupyeong Menu</title>
+<meta name="description" content="부산 남포동 카페051 부평점 다국어 메뉴판. 13개 언어(한국어·English·日本語·简体中文·繁體中文·Tiếng Việt·ภาษาไทย·Tagalog·Bahasa Indonesia·Русский·Français·Deutsch·Español)로 메뉴 사진·가격·옵션 안내를 확인하세요.">
+<meta name="theme-color" content="#1d1611">
+<meta property="og:title" content="카페051 부평점 메뉴">
+<meta property="og:description" content="테이크아웃 전문 카페051 부평점 — 메뉴 사진과 13개 언어 설명이 있는 QR 메뉴판">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/theme.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "카페051 부평점",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "광복로 5-1, 1층",
+    "addressLocality": "부산광역시 중구",
+    "addressRegion": "부산",
+    "addressCountry": "KR"
+  },
+  "telephone": "+82-507-2085-3625",
+  "servesCuisine": "Coffee",
+  "priceRange": "₩1,400~₩13,000",
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Sunday"],
+    "opens": "11:00",
+    "closes": "23:00"
+  },{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Friday", "Saturday"],
+    "opens": "11:00",
+    "closes": "00:30"
+  }]
+}
+</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brandmark" aria-hidden="true"><span>051</span></div>
+      <div>
+        <div class="brand-name"><span id="brandName">카페051</span> <small id="brandBranch">부평점</small></div>
+        <div class="brand-sub" id="brandSub">부산 남포동 · 테이크아웃 전문</div>
+      </div>
+      <div class="open-pill" id="openPill"><span class="dot"></span>영업 중</div>
+    </div>
+
+    <!-- 언어 선택: 국기 + 자국어 큰 칩 + 전체 언어 시트 -->
+    <div class="lang-box">
+      <div class="lang-head">
+        <span class="lang-title"><span aria-hidden="true">🌐</span> <span id="langLabel">언어</span></span>
+        <button type="button" class="lang-more" id="langMore" aria-haspopup="dialog" aria-controls="langSheet">전체 13개 언어</button>
+      </div>
+      <div class="langbar" id="langbar" role="group" aria-label="Language"></div>
+    </div>
+  </div>
+</header>
+
+<!-- 이벤트 배너 -->
+<div class="promos" id="promos" aria-label="이벤트"></div>
+
+<!-- 카테고리 내비 -->
+<nav class="catnav" aria-label="메뉴 카테고리">
+  <div class="catnav-inner" id="catnav"></div>
+</nav>
+
+<main class="wrap">
+  <div class="closed-note hidden" id="closedNote"></div>
+
+  <nav class="pagenav" aria-label="페이지 안내">
+    <a href="#menu" id="navMenu">메뉴</a>
+    <a href="#store" id="navStore">매장 정보</a>
+  </nav>
+
+  <div class="searchbox">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="searchInput" type="search" placeholder="메뉴 검색" autocomplete="off" aria-label="메뉴 검색">
+  </div>
+
+  <div class="quick">
+    <div><b id="storeTakeoutShort">테이크아웃 전문</b><span id="storeHoursShort">매일 11:00–23:00</span></div>
+    <div><b>Nampo-dong</b><span>Busan · 051</span></div>
+    <div><b id="quickPay">카드 · 현금</b><span id="quickPaySub">결제수단</span></div>
+  </div>
+
+  <!-- 메뉴 (app.js 가 그림) -->
+  <div id="menu"></div>
+
+  <!-- 매장 정보 -->
+  <section class="sec" id="store">
+    <div class="sec-head"><h2 class="sec-title" id="secStore">매장 정보</h2></div>
+    <div class="panel">
+      <div class="store-grid">
+        <div class="store-row"><span class="k" id="kHours">영업시간</span><span class="v"><span id="storeHours"></span><br><span id="storeClosed" style="color:var(--muted)"></span><div id="hoursSource" class="src-note"></div></span></div>
+        <div class="store-row"><span class="k" id="kAddr">주소</span><span class="v"><span id="storeAddress"></span> · <a id="storeMap" href="#" target="_blank" rel="noopener">지도</a></span></div>
+        <div class="store-row"><span class="k" id="kPhone">전화</span><span class="v" id="storePhone"></span></div>
+        <div class="store-row"><span class="k" id="kPay">결제수단</span><span class="v"><div class="pay-chips" id="payChips"></div><div style="font-size:11px;color:var(--muted);margin-top:5px" id="payEtc"></div></span></div>
+        <div class="store-row"><span class="k">Info</span><span class="v" id="storeTakeout" style="font-size:12.5px;color:var(--muted)"></span></div>
+      </div>
+      <div class="note-box" id="allergyBox">
+        <b id="allergyTitle">알레르기·식이 안내</b>
+        <div id="allergyBody" style="margin-top:4px"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>카페051 부평점 · 부산광역시 중구 광복로 5-1 (부평동2가) 1층</div>
+    <div id="footerNote">가격은 매장 사정에 따라 달라질 수 있습니다.</div>
+  </div>
+</footer>
+
+<!-- 메뉴 상세 / 언어 선택 시트 -->
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<div class="sheet" id="itemSheet" role="dialog" aria-modal="true" aria-label="메뉴 상세"></div>
+<div class="sheet lang-sheet" id="langSheet" role="dialog" aria-modal="true" aria-label="언어 선택"></div>
+
+<script src="config.js"></script>
+<script src="assets/menu-data.js"></script>
+<script src="assets/menu-detail.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
