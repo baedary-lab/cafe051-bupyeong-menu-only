@@ -237,6 +237,53 @@ a { color: inherit; }
 }
 .cat-chip[aria-current="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
+/* ── 가로 슬라이드바 (넘치는 가로 스크롤 영역의 진행 막대) ────────
+   모바일 Safari·Chrome 은 ::-webkit-scrollbar 를 터치 뒤에 감추거나 아예
+   그리지 않는다. 그래서 스크롤 비율로 움직이는 얇은 막대를 app.js 가
+   스크롤 영역 바로 뒤에 그린다. 내용이 한 화면에 다 들어가면
+   data-overflow="0" 으로 접어 둔다. */
+.hslide {
+  display: flex; align-items: center;
+  height: 15px; padding: 0 16px; margin: -2px 0 0;
+}
+.hslide[data-overflow="0"] { display: none; }
+.hslide-track {
+  position: relative; flex: 1 1 auto; height: 3px;
+  border-radius: 999px;
+  background: rgba(123, 106, 88, .18);
+  cursor: pointer; touch-action: none;
+  -webkit-user-select: none; user-select: none;
+}
+.hslide-thumb {
+  position: absolute; top: 0; left: 0; height: 100%; width: 40%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand) 0%, var(--gold) 100%);
+  opacity: .82;
+  will-change: width, transform;
+  transition: opacity .15s ease;
+}
+.hslide-track:hover .hslide-thumb,
+.hslide-track.dragging .hslide-thumb { opacity: 1; }
+.hslide-track.dragging { cursor: grabbing; }
+/* 막대를 끄는 동안만 스크롤 스냅을 풀어, 카드 사이로 튀지 않게 한다. */
+.snap-off { scroll-snap-type: none !important; }
+
+/* 어두운 히어로 안의 언어 칩 줄 */
+.hero .hslide { padding: 0; height: 14px; margin: 1px 0 0; }
+.hero .hslide-track { background: rgba(248, 239, 225, .2); }
+.hero .hslide-thumb {
+  background: linear-gradient(90deg, #f6ecdd 0%, var(--gold) 100%);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .06);
+}
+
+/* 위에 붙어 있는 카테고리 바 아래 */
+.catnav .hslide { padding: 0 16px; height: 13px; margin: -5px 0 0; }
+.catnav .hslide-track { height: 2.5px; }
+
+@media (prefers-color-scheme: dark) {
+  .hslide-track { background: rgba(246, 236, 221, .16); }
+}
+
 /* ── 검색 · 매장 요약 ──────────────────────────────────────── */
 .searchbox { position: relative; margin: 14px 0 2px; }
 .searchbox input {
@@ -463,5 +510,5 @@ a { color: inherit; }
 }
 
 @media print {
-  .lang-more, .searchbox, .pagenav, .catnav { display: none; }
+  .lang-more, .searchbox, .pagenav, .catnav, .hslide { display: none; }
 }
