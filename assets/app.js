@@ -956,7 +956,7 @@
             });
           }
         });
-      }, { rootMargin: "-64px 0px -70% 0px" });
+      }, { rootMargin: "-76px 0px -70% 0px" });
       document.querySelectorAll(".sec").forEach(function (s) { obs.observe(s); });
     }
   }

@@ -243,19 +243,24 @@ a { color: inherit; }
    스크롤 영역 바로 뒤에 그린다. 내용이 한 화면에 다 들어가면
    data-overflow="0" 으로 접어 둔다. */
 .hslide {
-  display: flex; align-items: center;
-  height: 15px; padding: 0 16px; margin: -2px 0 0;
+  display: flex; align-items: stretch;
+  height: 18px; padding: 0 16px; margin: -3px 0 0;
 }
 .hslide[data-overflow="0"] { display: none; }
+/* 줄은 3px 로 얇게 그리되, 누를 수 있는 높이는 18px 로 넓게 둔다. */
 .hslide-track {
-  position: relative; flex: 1 1 auto; height: 3px;
-  border-radius: 999px;
-  background: rgba(123, 106, 88, .18);
+  position: relative; flex: 1 1 auto; height: 18px;
   cursor: pointer; touch-action: none;
   -webkit-user-select: none; user-select: none;
 }
+.hslide-track::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%;
+  height: 3px; margin-top: -1.5px; border-radius: 999px;
+  background: rgba(123, 106, 88, .18);
+}
 .hslide-thumb {
-  position: absolute; top: 0; left: 0; height: 100%; width: 40%;
+  position: absolute; left: 0; top: 0; bottom: 0; margin: auto 0;
+  height: 3px; width: 40%;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--brand) 0%, var(--gold) 100%);
   opacity: .82;
@@ -269,19 +274,22 @@ a { color: inherit; }
 .snap-off { scroll-snap-type: none !important; }
 
 /* 어두운 히어로 안의 언어 칩 줄 */
-.hero .hslide { padding: 0; height: 14px; margin: 1px 0 0; }
-.hero .hslide-track { background: rgba(248, 239, 225, .2); }
+.hero .hslide { padding: 0; height: 16px; margin: 0 0 0; }
+.hero .hslide-track::before { background: rgba(248, 239, 225, .2); }
 .hero .hslide-thumb {
   background: linear-gradient(90deg, #f6ecdd 0%, var(--gold) 100%);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, .06);
 }
 
 /* 위에 붙어 있는 카테고리 바 아래 */
-.catnav .hslide { padding: 0 16px; height: 13px; margin: -5px 0 0; }
-.catnav .hslide-track { height: 2.5px; }
+.catnav .hslide { padding: 0 16px; height: 15px; margin: -6px 0 0; }
+.catnav .hslide-track { height: 15px; }
+.catnav .hslide-track::before,
+.catnav .hslide-thumb { height: 2.5px; }
+.catnav .hslide-track::before { margin-top: -1.25px; }
 
 @media (prefers-color-scheme: dark) {
-  .hslide-track { background: rgba(246, 236, 221, .16); }
+  .hslide-track::before { background: rgba(246, 236, 221, .16); }
 }
 
 /* ── 검색 · 매장 요약 ──────────────────────────────────────── */
@@ -318,7 +326,7 @@ a { color: inherit; }
 }
 
 /* ── 메뉴 목록 ───────────────────────────────────────────────── */
-.sec { margin: 26px 0 4px; scroll-margin-top: 62px; }
+.sec { margin: 26px 0 4px; scroll-margin-top: 72px; }
 .sec-head { display: flex; align-items: baseline; gap: 7px; margin-bottom: 10px; }
 .sec-emoji { font-size: 15px; line-height: 1; }
 .sec-title { font-size: 17px; font-weight: 900; letter-spacing: -.02em; }
