@@ -161,7 +161,7 @@ a { color: inherit; }
 @media (max-width: 340px) { .lang-grid { grid-template-columns: 1fr; } }
 
 /* ── 이벤트 섹션 ─────────────────────────────────────────────── */
-.promo-sec { padding: 16px 0 2px; }
+.promo-sec { max-width: 760px; margin: 0 auto; padding: 16px 0 2px; }
 .promo-head { display: flex; align-items: baseline; gap: 8px; padding: 0 16px; }
 .promo-sec-title { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 900; letter-spacing: -.02em; }
 .promo-sec-sub { font-size: 10px; font-weight: 800; letter-spacing: .18em; color: var(--muted); }
@@ -191,17 +191,17 @@ a { color: inherit; }
 .promo:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .promo-cta {
   position: absolute; top: 9px; right: 10px;
-  font-size: 9.5px; font-weight: 900; letter-spacing: .01em; line-height: 1;
-  padding: 4px 7px; border-radius: 999px;
+  font-size: 9px; font-weight: 900; letter-spacing: .01em; line-height: 1;
+  padding: 4px 6px; border-radius: 999px;
   background: linear-gradient(160deg, var(--brand), var(--brand-2)); color: #fff8ee;
   box-shadow: 0 2px 8px rgba(150, 40, 20, .28);
   white-space: nowrap;
 }
-.promo-title { display: flex; align-items: flex-start; gap: 6px; padding-right: 74px; }
+.promo-title { display: flex; align-items: flex-start; gap: 6px; padding-right: 94px; }
 .promo-emoji { font-size: 14px; line-height: 1.35; flex: 0 0 auto; }
 .promo-t { font-size: 13.5px; font-weight: 850; letter-spacing: -.01em; line-height: 1.35; }
 .promo-body { display: block; font-size: 12px; color: #6b543f; line-height: 1.45; }
-.promo-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 7px; padding-top: 7px; border-top: 1px dashed rgba(150, 110, 70, .22); }
+.promo-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; border-top: 1px dashed rgba(150, 110, 70, .22); }
 .promo-tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .promo-badge {
   display: inline-block; font-size: 10px; font-weight: 800;
