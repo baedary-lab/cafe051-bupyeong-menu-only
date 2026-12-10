@@ -4,6 +4,10 @@
 (한국어 · English · 日本語 · 简体中文 · 繁體中文 · Tiếng Việt · ภาษาไทย · Русский · Français · Deutsch · Español · Bahasa Indonesia · Tagalog).
 메뉴마다 **공식 메뉴 사진**, **가격**, **? 버튼 설명(다국어)**, **ICE/HOT·기본 옵션·추가 옵션 안내**가 붙습니다.
 
+> **배포 주소 (운영 중)**
+> - 손님용 메뉴판: <https://baedary-lab.github.io/cafe051-bupyeong-menu-only/>
+> - QR 안내판(A4 인쇄): <https://baedary-lab.github.io/cafe051-bupyeong-menu-only/qr-poster.html>
+
 이 패키지는 **조회 전용**입니다. 주문·장바구니·주문서 전송·관리자 화면·구글 시트 연동이 **없습니다**.
 서버도, 계정도, 결제 연동도 필요 없습니다. **파일만 올리면 끝**입니다.
 

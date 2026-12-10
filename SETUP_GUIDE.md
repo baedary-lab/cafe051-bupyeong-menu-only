@@ -38,9 +38,9 @@ cafe051-bupyeong-menu-only/
    (`index.html`, `qr-poster.html`, `config.js`, `README.md`, `SETUP_GUIDE.md`, `.nojekyll`, `assets/` 폴더와 그 안의 파일·이미지 169장).
 3. **Commit changes**.
 4. 저장소 **Settings → Pages** → Source: **Deploy from a branch** → Branch: **main**, 폴더 **/ (root)** → **Save**.
-5. 1~2분 뒤 주소가 나옵니다: `https://아이디.github.io/cafe051-bupyeong-menu-only/`
-   - 손님용 메뉴판: `.../cafe051-bupyeong-menu-only/`
-   - QR 안내판: `.../cafe051-bupyeong-menu-only/qr-poster.html`
+5. 1~2분 뒤 아래 주소가 열립니다 (**현재 배포 완료**):
+   - 손님용 메뉴판: <https://baedary-lab.github.io/cafe051-bupyeong-menu-only/>
+   - QR 안내판: <https://baedary-lab.github.io/cafe051-bupyeong-menu-only/qr-poster.html>
 
 > **Cloudflare Pages** 를 써도 됩니다: Workers & Pages → Create → Pages → Upload assets → 폴더 업로드. 주소는 `프로젝트.pages.dev`.
 > **중요**: 손님 페이지는 `https://` 주소여야 합니다(카메라 앱이 링크를 열 때 필요). GitHub Pages·Cloudflare Pages 모두 무료 HTTPS입니다.
@@ -69,8 +69,9 @@ payments: { card: true, cash: true, naver: true, alipay: false, wechat: false }
 
 ## 3. QR 만들기 (1분)
 
-1. `qr-poster.html` 을 엽니다(호스팅 주소로 열면 현재 주소가 자동 입력됩니다).
-2. 입력칸에 손님용 메뉴판 주소를 넣고 **QR 만들기** → **A4 인쇄 / PDF 저장**.
+1. <https://baedary-lab.github.io/cafe051-bupyeong-menu-only/qr-poster.html> 을 엽니다
+   (배포 주소로 열면 `https://baedary-lab.github.io/cafe051-bupyeong-menu-only/index.html` 이 자동 입력되고 QR도 바로 그려집니다).
+2. 주소가 다르면 입력칸에 직접 넣고 **QR 만들기** → **A4 인쇄 / PDF 저장**.
 3. 인쇄 설정: **여백 없음, 배율 100%, 배경 그래픽 켜기**. QR은 90mm라서 유리문·카운터 어디서든 잘 찍힙니다.
 4. 유리문·카운터·테이블에 붙이세요. **주소가 그대로라, 나중에 메뉴·가격을 고쳐도 QR은 다시 만들 필요가 없습니다.**
 

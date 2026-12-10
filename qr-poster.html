@@ -118,7 +118,7 @@
 
 <div class="toolbar screen-only">
   <strong>QR 안내판</strong>
-  <input id="urlInput" type="url" spellcheck="false" placeholder="https://내주소.github.io/cafe051-bupyeong-menu-only/">
+  <input id="urlInput" type="url" spellcheck="false" placeholder="https://baedary-lab.github.io/cafe051-bupyeong-menu-only/">
   <button id="makeBtn" type="button">QR 만들기</button>
   <button id="printBtn" type="button">A4 인쇄 / PDF 저장</button>
   <div class="hint">메뉴판 주소를 넣으면 QR이 바로 바뀝니다. 인쇄는 크롬 기준 ‘여백 없음 · 배율 100%’로 하세요. QR은 90mm로 충분히 큽니다.</div>
@@ -183,8 +183,11 @@
   var input = document.getElementById("urlInput");
   var box = document.getElementById("qrBox");
 
+  var PROD_URL = "https://baedary-lab.github.io/cafe051-bupyeong-menu-only/index.html";
+
   function defaultUrl() {
     var href = window.location.href;
+    if (!/^https?:/i.test(href)) return PROD_URL;   // 파일로 열었을 때는 운영 주소
     if (/qr-poster\.html/.test(href)) return href.replace(/qr-poster\.html.*$/, "index.html");
     return href.replace(/[^/]*$/, "index.html");
   }
