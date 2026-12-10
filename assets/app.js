@@ -45,7 +45,8 @@
 
   var state = {
     lang: "ko",
-    current: null        // 열린 메뉴 id
+    current: null,       // 열린 메뉴 id (이벤트는 "event:아이디")
+    lastTrigger: null    // 팝업을 연 요소 — 닫을 때 포커스를 돌려 준다
   };
 
   /* ── 저장소 (막혀 있어도 동작하게) ─────────────────────────── */
@@ -312,21 +313,119 @@
     });
   }
 
+  /* 이벤트 문구는 13개 언어 중 하나를 고르고, 없으면 영어·한국어 순으로 대신합니다. */
+  function promoText(p, field) {
+    var v = p && p[field];
+    if (!v) return "";
+    if (typeof v === "string") return v;
+    return v[state.lang] || v.en || v.ko || "";
+  }
+
+  function promoBadges(p) {
+    var list = p.badges || (p.badge ? [p.badge] : []);
+    return list.map(function (b) {
+      var label = b === "appOnly" ? t("promo.appOnly")
+        : b === "limited" ? t("promo.limited")
+        : b === "verify" ? t("promo.verify") : "";
+      return label ? '<span class="promo-badge ' + esc(b) + '">' + esc(label) + '</span>' : "";
+    }).join("");
+  }
+
   function renderPromos() {
     var box = document.getElementById("promos");
     if (!box) return;
     var list = activePromos();
     box.innerHTML = list.map(function (p) {
-      var title = (p.title && (p.title[state.lang] || p.title.en || p.title.ko)) || "";
-      var body = (p.body && (p.body[state.lang] || p.body.en || p.body.ko)) || "";
-      var badge = p.badge === "appOnly" ? t("promo.appOnly") : (p.badge === "limited" ? t("promo.limited") : "");
-      return '<div class="promo" data-promo="' + p.id + '">' +
-        '<div class="promo-title"><span aria-hidden="true">' + (p.emoji || "🎉") + '</span><span>' + esc(title) + '</span></div>' +
-        '<div class="promo-body">' + esc(body) + '</div>' +
-        (badge ? '<span class="promo-badge">' + esc(badge) + '</span>' : "") +
-        '</div>';
+      var title = promoText(p, "title");
+      var body = promoText(p, "body");
+      return '<button type="button" class="promo" data-promo="' + esc(p.id) + '"' +
+        ' aria-haspopup="dialog" aria-controls="eventSheet"' +
+        ' aria-label="' + esc(title + " — " + t("promo.more")) + '">' +
+        '<span class="promo-cta" aria-hidden="true">' + esc(t("promo.cta")) + '</span>' +
+        '<span class="promo-title"><span class="promo-emoji" aria-hidden="true">' + esc(p.emoji || "🎉") + '</span>' +
+        '<span class="promo-t">' + esc(title) + '</span></span>' +
+        '<span class="promo-body">' + esc(body) + '</span>' +
+        '<span class="promo-foot"><span class="promo-tags">' + promoBadges(p) + '</span>' +
+        '<span class="promo-more" aria-hidden="true">' + esc(t("promo.more")) + ' ›</span></span>' +
+        '</button>';
     }).join("");
     box.classList.toggle("hidden", !list.length);
+
+    var head = document.getElementById("promoTitle");
+    if (head) head.textContent = t("promo.title");
+    var desc = document.getElementById("promoDesc");
+    if (desc) desc.textContent = t("promo.desc");
+  }
+
+  /* ── 이벤트 상세: 기간 표기 ───────────────────────────────── */
+  function fmtDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
+    return m ? m[1] + "." + m[2] + "." + m[3] : "";
+  }
+
+  function periodText(p) {
+    var from = fmtDate(p.from), to = fmtDate(p.to);
+    if (from && p.from === p.to) return t("promo.oneDay", { date: from });
+    if (from && p.untilStock) return from + " ~ " + t("promo.untilStock");
+    if (from && to) return from + " – " + to;
+    if (from) return from + " ~ " + t("promo.untilStock");
+    return t("promo.always");
+  }
+
+  /* ── 화면: 이벤트 상세 팝업 ───────────────────────────────── */
+  function evtRow(label, valueHtml) {
+    return '<div class="evt-row"><div class="evt-k">' + esc(label) + '</div>' +
+      '<div class="evt-v">' + valueHtml + '</div></div>';
+  }
+
+  function eventSheetHtml(p) {
+    var title = promoText(p, "title");
+    var body = promoText(p, "body");
+    var who = promoText(p, "who");
+    var detail = promoText(p, "detail");
+    var notes = (p.notes || []).map(function (n) {
+      var line = (typeof n === "string") ? n : (n[state.lang] || n.en || n.ko || "");
+      return line ? '<li>' + esc(line) + '</li>' : "";
+    }).join("");
+
+    var photo = p.img
+      ? '<div class="evt-photo"><img src="' + esc(p.img) + '" alt="' + esc(title) + '" loading="lazy" decoding="async"></div>'
+      : '<div class="evt-photo ph" aria-hidden="true"><span>' + esc(p.emoji || "🎉") + '</span></div>';
+
+    var rows = evtRow(t("promo.period"), esc(periodText(p)));
+    if (who) rows += evtRow(t("promo.who"), esc(who));
+    if (detail) rows += evtRow(t("promo.content"), esc(detail));
+    if (notes) rows += evtRow(t("promo.notes"), '<ul class="evt-notes">' + notes + '</ul>');
+
+    var link = p.link
+      ? '<a class="evt-link" href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">' +
+        esc(t("promo.official")) + '<span class="ico-ext" aria-hidden="true">↗</span></a>'
+      : "";
+    var check = p.verify ? '<div class="evt-storecheck">' + esc(t("promo.storeCheck")) + '</div>' : "";
+
+    return '<div class="sheet-grip"></div>' +
+      '<div class="sheet-head"><div><div class="sheet-title" id="eventSheetTitle">' + esc(title) + '</div>' +
+      '<div class="sheet-sub">' + esc(periodText(p)) + '</div></div>' +
+      '<button class="sheet-close" data-close="1" aria-label="' + esc(t("promo.close")) + '">✕</button></div>' +
+      '<div class="sheet-body">' +
+      '<div class="evt-top">' + photo +
+      '<div class="evt-lead"><div class="evt-tags">' + promoBadges(p) + '</div>' +
+      (body ? '<p class="evt-summary">' + esc(body) + '</p>' : "") + '</div></div>' +
+      '<div class="evt-rows">' + rows + '</div>' +
+      link + check +
+      '<div class="evt-actions"><button type="button" class="evt-close-btn" data-close="1">' +
+      esc(t("promo.close")) + '</button></div>' +
+      '</div>';
+  }
+
+  function openEvent(id) {
+    var p = (CFG.promotions || []).filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    state.current = "event:" + id;
+    var sheet = document.getElementById("eventSheet");
+    if (!sheet) return;
+    sheet.innerHTML = eventSheetHtml(p);
+    showSheet("eventSheet");
   }
 
   /* ── 화면: 메뉴 ───────────────────────────────────────────── */
@@ -450,13 +549,18 @@
     // 언어 선택 화면을 그냥 닫았다면 다음 방문에 또 띄우지 않는다.
     var langEl = document.getElementById("langSheet");
     if (langEl && langEl.classList.contains("show")) store(LS.langPrompt, "1");
-    ["itemSheet", "langSheet"].forEach(function (id) {
+    ["itemSheet", "langSheet", "eventSheet"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) { el.classList.remove("show"); el.innerHTML = ""; }
     });
     var bd = document.getElementById("sheetBackdrop");
     if (bd) bd.classList.remove("show");
     document.body.style.overflow = "";
+    // 팝업을 연 배너로 포커스를 돌려 준다 (키보드 사용자).
+    if (state.lastTrigger && state.lastTrigger.focus) {
+      try { state.lastTrigger.focus({ preventScroll: true }); } catch (e) {}
+    }
+    state.lastTrigger = null;
     state.current = null;
   }
 
@@ -504,6 +608,8 @@
     var inp = document.getElementById("searchInput");
     if (inp) inp.placeholder = t("search");
 
+    set("storeTakeoutShort", t("store.hours"));
+
     var openNow = isOpenNow();
     var pill = document.getElementById("openPill");
     if (pill) {
@@ -520,7 +626,6 @@
     if (hours) hours.textContent = t("store.hoursLine");
     set("storeHoursShort", t("store.hoursShort"));
     set("hoursSource", t("store.hoursSource"));
-    set("storeTakeoutShort", t("badge.takeout"));
     set("kHours", t("store.hours"));
     set("kAddr", t("store.address"));
     set("kPhone", t("store.phone"));
@@ -561,13 +666,32 @@
     renderPromos();
     renderStatic();
     renderMenu();
+    refreshEventSheet();
+  }
+
+  /* 팝업이 열린 채 언어를 바꾸면 팝업 안 문구도 바로 그 언어로 바뀍니다. */
+  function refreshEventSheet() {
+    var cur = String(state.current || "");
+    if (cur.indexOf("event:") !== 0) return;
+    var sheet = document.getElementById("eventSheet");
+    if (!sheet || !sheet.classList.contains("show")) return;
+    var p = (CFG.promotions || []).filter(function (x) { return x.id === cur.slice(6); })[0];
+    if (p) sheet.innerHTML = eventSheetHtml(p);
   }
 
   /* ── 이벤트 ─────────────────────────────────────────────── */
   function bindEvents() {
     document.addEventListener("click", function (e) {
-      var el = e.target.closest ? e.target.closest("[data-info],[data-lang],[data-jump],[data-item],[data-close],.cat-chip") : null;
+      var el = e.target.closest ? e.target.closest("[data-info],[data-lang],[data-jump],[data-item],[data-promo],[data-close],.cat-chip") : null;
       if (!el) return;
+
+      // 이벤트 배너: 상세 팝업을 연다.
+      if (el.getAttribute("data-promo")) {
+        e.preventDefault();
+        state.lastTrigger = el;
+        openEvent(el.getAttribute("data-promo"));
+        return;
+      }
 
       // 돋보기 버튼: 메뉴 설명만 펼친다.
       if (el.getAttribute("data-info")) {
@@ -585,8 +709,14 @@
 
       if (el.getAttribute("data-lang")) {
         var picked = el.getAttribute("data-lang");
+        // 이벤트 팝업을 열어 둔 채 언어를 바꾸면, 같은 팝업을 새 언어로 다시 연다.
+        var cur = String(state.current || "");
+        var keepEvent = cur.indexOf("event:") === 0 &&
+          document.getElementById("eventSheet") &&
+          document.getElementById("eventSheet").classList.contains("show") ? cur.slice(6) : "";
         closeSheet();
         setLang(picked);
+        if (keepEvent) openEvent(keepEvent);
         return;
       }
       if (el.getAttribute("data-jump")) {
@@ -617,6 +747,14 @@
           e.preventDefault();
           openItem(e.target.getAttribute("data-item"));
         }
+        return;
+      }
+      // 이벤트 배너는 <button> 이라 Enter·Space 가 기본으로 눌리지만,
+      // 직접 누른 경우에도 같은 팝업이 열리도록 한 번 더 받아 둔다.
+      if ((e.key === "Enter" || e.key === " ") && e.target && e.target.classList && e.target.classList.contains("promo")) {
+        e.preventDefault();
+        state.lastTrigger = e.target;
+        openEvent(e.target.getAttribute("data-promo"));
         return;
       }
       if (e.key === "Escape" && sheetOpen()) { closeSheet(); }
@@ -669,6 +807,7 @@
     start: start, t: t, money: money, itemName: itemName, itemDesc: itemDesc,
     optionInfoHtml: optionInfoHtml, activePromos: activePromos, isOpenNow: isOpenNow,
     setLang: setLang, openLangSheet: openLangSheet, openItem: openItem, closeSheet: closeSheet,
+    openEvent: openEvent, eventSheetHtml: eventSheetHtml, periodText: periodText,
     state: state, LANGS: LANGS, LANG_LABEL: LANG_LABEL, FLAGS: FLAGS
   };
 

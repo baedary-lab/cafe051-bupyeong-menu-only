@@ -66,8 +66,15 @@
   </div>
 </header>
 
-<!-- 이벤트 배너 -->
-<div class="promos" id="promos" aria-label="이벤트"></div>
+<!-- 이벤트 배너 (누르면 상세 팝업) -->
+<section class="promo-sec" aria-labelledby="promoHead">
+  <div class="promo-head">
+    <h2 class="promo-sec-title" id="promoHead"><span aria-hidden="true">🎁</span> <span id="promoTitle">이벤트</span></h2>
+    <span class="promo-sec-sub" aria-hidden="true">EVENT</span>
+  </div>
+  <p class="promo-sec-desc" id="promoDesc">카페051의 다양한 이벤트를 만나보세요.</p>
+  <div class="promos" id="promos"></div>
+</section>
 
 <!-- 카테고리 내비 -->
 <nav class="catnav" aria-label="메뉴 카테고리">
@@ -88,7 +95,7 @@
   </div>
 
   <div class="quick">
-    <div><b id="storeTakeoutShort">테이크아웃 전문</b><span id="storeHoursShort">매일 11:00–23:00</span></div>
+    <div><b id="storeTakeoutShort">영업시간</b><span id="storeHoursShort">매일 11:00–23:00 (금·토 00:30)</span></div>
     <div><b>Nampo-dong</b><span>Busan · 051</span></div>
     <div><b id="quickPay">카드 · 현금</b><span id="quickPaySub">결제수단</span></div>
   </div>
@@ -126,6 +133,7 @@
 <div class="sheet-backdrop" id="sheetBackdrop"></div>
 <div class="sheet" id="itemSheet" role="dialog" aria-modal="true" aria-label="메뉴 상세"></div>
 <div class="sheet lang-sheet" id="langSheet" role="dialog" aria-modal="true" aria-label="언어 선택"></div>
+<div class="sheet evt-sheet" id="eventSheet" role="dialog" aria-modal="true" aria-labelledby="eventSheetTitle"></div>
 
 <script src="config.js"></script>
 <script src="assets/menu-data.js"></script>

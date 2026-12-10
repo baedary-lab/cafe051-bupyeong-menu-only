@@ -64,6 +64,31 @@ payments: { card: true, cash: true, naver: true, alipay: false, wechat: false }
 - `payments` 는 **실제로 받는 결제수단만 `true`** 로 두세요. 알리페이·위챗페이는 매장에서 쓸 때만 켜세요.
 - `promotions` 는 이벤트 배너입니다. `on: false` 로 끄고, `from`/`to`(YYYY-MM-DD)를 벗어나면 자동으로 숨겨집니다.
 - 영업시간 문구는 `assets/i18n.js` 의 `store.hoursLine`·`store.hoursShort` 에도 있습니다. `config.js` 의 `hours` 와 함께 고쳐 주세요.
+  (상단 요약 타일의 라벨은 `store.hours`, 값은 `store.hoursShort` 입니다. 금·토 00:30까지가 값에 들어 있습니다.)
+
+### 이벤트 상세 팝업 — `promotions[]` 한 항목이 배너 1장 + 팝업 1개
+
+```js
+{
+  id: "calendar",                       // 겹치지 않는 짧은 이름
+  on: true,
+  emoji: "🎁",
+  badges: ["limited"],                  // appOnly(앱 주문 한정) · limited(한정 수량) · verify(매장 확인)
+  from: "2026-12-01", to: "2026-12-31", // to 를 비우면 계속 표시
+  untilStock: true,                     // 기간을 ‘2026.12.01 ~ 소진 시까지’로 표시
+  img: "assets/events/anniv-calendar.webp",  // 없으면 "" — 팝업이 이모지 자리로 뜹니다
+  link: "https://www.instagram.com/p/DgMoP_cEk-I/", // 본사 공식 원문(새 탭). 없으면 ""
+  title: { ko: "…", en: "…", ja: "…", … },   // 배너·팝업 제목 (13개 언어)
+  body:  { ko: "…", … },                     // 배너 요약 + 팝업 상단 요약
+  who:   { ko: "대상 …", … },                // 팝업 ‘대상’ 줄
+  detail:{ ko: "내용 …", … },                // 팝업 ‘내용’ 줄
+  notes: [ { ko: "…", … }, { ko: "…", … } ]  // 팝업 ‘유의사항’ 목록 (13개 언어)
+}
+```
+
+- 이미지는 **로컬 파일**로 넣으세요(`assets/events/`). 본사 홈페이지·인스타그램 주소를 그대로 쓰면 핫링크 차단으로 깨질 수 있습니다.
+- 본사 공식 이미지가 없는 매장 자체 이벤트는 `img` 를 비우고 `badges` 에 `"verify"` 를 넣으면, 이미지 대신 이모지 자리와 **매장 확인** 배지·안내가 뜹니다. **없는 이미지를 지어내지 마세요.**
+- `who`·`detail`·`notes` 를 비우면 그 줄은 팝업에서 빠집니다. 문구는 13개 언어를 모두 채워 주세요(테스트가 빈 칸을 잡습니다).
 
 ---
 
@@ -129,6 +154,7 @@ payments: { card: true, cash: true, naver: true, alipay: false, wechat: false }
 | 가격·메뉴 이름 | `assets/menu-data.js` | 해당 메뉴의 `price`·`ko`·`en` 등 |
 | 사진·설명 | `assets/menu-detail.js` + `assets/images/` | `img` 경로와 `d` 13개 언어 |
 | 이벤트 배너 켜고 끄기 | `config.js` → `promotions` | `on: false` / `from`·`to` 날짜 |
+| 이벤트 팝업 내용·이미지 | `config.js` → `promotions` + `assets/events/` | `img`·`link`·`who`·`detail`·`notes`(13개 언어) |
 | 영업시간·전화·주소 | `config.js` → `store` + `assets/i18n.js` 의 `store.hoursLine` | 둘을 함께 고쳐야 ‘영업 중’ 표시까지 맞습니다 |
 | 결제수단 | `config.js` → `payments` | 실제 받는 것만 `true` |
 | 화면 문구 | `assets/i18n.js` | 13개 언어 모두 같은 키를 채워 주세요 |
