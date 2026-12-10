@@ -659,7 +659,10 @@
     setHtml("payChips", pays.join(""));
     set("payEtc", t("pay.etc"));
     set("quickPay", pays.map(function (h) { return h.replace(/<[^>]+>/g, ""); }).join(" · "));
-    set("quickPaySub", t("store.payment"));
+    set("quickPayLabel", t("store.payment"));
+    /* 두 번째 칸: 지역·전화번호 대신 누구에게나 쓸모 있는 추천 메뉴 */
+    set("quickPick", t("quick.pick"));
+    set("quickPickSub", t("quick.pickValue"));
 
     document.documentElement.lang = state.lang;
   }

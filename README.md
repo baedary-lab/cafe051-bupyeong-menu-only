@@ -21,7 +21,7 @@
 | `assets/menu-detail.js` | 메뉴 사진 경로 + 13개 언어 메뉴 설명 |
 | `assets/images/` | 공식 메뉴 사진 썸네일 169장 (420px WebP, 합계 약 1MB) |
 | `assets/events/` | 본사 공식 이벤트 이미지 3장 (1080px WebP, 핫링크 대신 로컬 저장) |
-| `assets/i18n.js` | 화면 문구 13개 언어 (99개 문구) |
+| `assets/i18n.js` | 화면 문구 13개 언어 (101개 문구) |
 | `assets/app.js` | 메뉴판 동작 (언어 선택·검색·메뉴 상세·이벤트 상세 팝업·가로 슬라이드바) |
 | `assets/qr.js` | 포스터용 QR 생성기 |
 | `assets/theme.css` | 디자인 (라이트/다크) |
