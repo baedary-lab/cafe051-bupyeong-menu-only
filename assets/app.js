@@ -408,11 +408,12 @@
       '<div class="sheet-sub">' + esc(periodText(p)) + '</div></div>' +
       '<button class="sheet-close" data-close="1" aria-label="' + esc(t("promo.close")) + '">✕</button></div>' +
       '<div class="sheet-body">' +
-      '<div class="evt-top">' + photo +
-      '<div class="evt-lead"><div class="evt-tags">' + promoBadges(p) + '</div>' +
-      (body ? '<p class="evt-summary">' + esc(body) + '</p>' : "") + '</div></div>' +
+      '<div class="evt-grid">' + photo +
+      '<div class="evt-main">' +
+      '<div class="evt-tags">' + promoBadges(p) + '</div>' +
+      (body ? '<p class="evt-summary">' + esc(body) + '</p>' : "") +
       '<div class="evt-rows">' + rows + '</div>' +
-      link + check +
+      link + check + '</div></div>' +
       '<div class="evt-actions"><button type="button" class="evt-close-btn" data-close="1">' +
       esc(t("promo.close")) + '</button></div>' +
       '</div>';
